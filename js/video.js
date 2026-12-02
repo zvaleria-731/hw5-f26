@@ -54,16 +54,12 @@ document.querySelector("#mute").addEventListener("click", function() {
 	let text = document.querySelector("#mute").textContent;
 	if (text === "Mute"){
 		console.log("Mute");
-		video.volume = 0;
-		slider.value = 0;
-		document.querySelector("#volume").textContent = `${slider.value}%`;
+		video.muted = true;
 		document.querySelector("#mute").textContent = "Unmute"
 	}
 	else{
 		console.log("Unmute");
-		video.volume = 1;
-		slider.value = 100;
-		document.querySelector("#volume").textContent = `${slider.value}%`;
+		video.muted = false;
 		document.querySelector("#mute").textContent = "Mute"
 	}
 })
