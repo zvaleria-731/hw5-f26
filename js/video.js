@@ -43,7 +43,6 @@ document.querySelector("#skip").addEventListener("click", function() {
 	let current_time = video.currentTime;
 	if ((current_time + 10) > video.duration){
 		video.currentTime = 0;
-		video.pause();
 	}
 	else{
 		video.currentTime = video.currentTime + 10;
