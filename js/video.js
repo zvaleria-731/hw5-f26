@@ -6,7 +6,6 @@ window.addEventListener("load", function() {
 	video.currentTime = 0;
 	video.defaultPlaybackRate = 1;
 	video.volume = 1;
-	document.querySelector("#volume").textContent = `${slider.value}%`;
 	video.pause();
 	console.log("Auto play is set to false");
 	video.loop = false;
@@ -16,6 +15,7 @@ window.addEventListener("load", function() {
 document.querySelector("#play").addEventListener("click", function() {
 	console.log("Play Video");
 	video.play();
+	document.querySelector("#volume").textContent = `${slider.value}%`;
 	let vol = video.volume;
 	console.log("Current volume is:", vol);
 })
@@ -55,11 +55,15 @@ document.querySelector("#mute").addEventListener("click", function() {
 	if (text === "Mute"){
 		console.log("Mute");
 		video.volume = 0;
+		slider.value = 0;
+		document.querySelector("#volume").textContent = `${slider.value}%`;
 		document.querySelector("#mute").textContent = "Unmute"
 	}
 	else{
 		console.log("Unmute");
 		video.volume = 1;
+		slider.value = 100;
+		document.querySelector("#volume").textContent = `${slider.value}%`;
 		document.querySelector("#mute").textContent = "Mute"
 	}
 })
